@@ -10,8 +10,7 @@ import { Dishes, type IPokemonEntity, Item } from "../../../../types"
 import {
   type AbilityAnimation,
   type AbilityAnimationArgs,
-  AnimationType,
-  AttackSprite
+  AnimationType
 } from "../../../../types/Animation"
 import { Ability } from "../../../../types/enum/Ability"
 import {
@@ -53,6 +52,7 @@ import {
   blueFlareAnimation,
   blueFlareHitAnimation,
   boomburstAnimation,
+  bugBiteAnimation,
   bugBuzzAnimation,
   bulldozeAnimation,
   closeCombatAnimation,
@@ -84,6 +84,7 @@ import {
   flowerTrickExplosionAnimation,
   forecastAnimation,
   foulPlayAnimation,
+  furySwipesAnimation,
   fusionBoltAnimation,
   futureSightCastAnimation,
   futureSightHitAnimation,
@@ -135,8 +136,10 @@ import {
   precipiceBladesAnimation,
   prismaticLaserAnimation,
   psychicSurgeAnimation,
+  psychoCutAnimation,
   psystrikeAnimation,
   pummelingPaybackAnimation,
+  pursuitAnimation,
   razorLeafAnimation,
   schoolingAnimation,
   searingShotAnimation,
@@ -149,15 +152,18 @@ import {
   soulTrapAnimation,
   spiritBreakAnimation,
   starShieldAnimation,
+  steamEruptionAnimation,
   storedPowerAnimation,
   storedPowerHitAnimation,
   storedPowerTargetAnimation,
   sunsteelStrikeAnimation,
+  surgingStrikesAnimation,
   takeHeartAnimation,
   tidalWaveAnimation,
   timeTravelAnimation,
   triAttackAnimation,
   twinBeamAnimation,
+  wickedBlowAnimation,
   wishAnimation
 } from "./animations"
 import {
@@ -303,17 +309,14 @@ export const AbilitiesAnimations: {
   [Ability.STEEL_WING]: onCasterScale2,
   [Ability.HYPNOSIS]: projectile({
     oriented: true,
-    textureKey: "attacks",
-    ability: AttackSprite.PSYCHIC_RANGE,
     scale: 2,
     distance: 1
   }),
   ["FIELD_DEATH"]: onCasterScale2,
   ["FAIRY_CRIT"]: onCasterScale2,
-  ["FAIRY_HIT"]: onTarget({
-    ability: "FAIRY/hit",
-    textureKey: "attacks"
-  }),
+  ["FAIRY_SPLASH"]: onTarget({}),
+  // Replays recorded before the rename broadcast FAIRY_HIT.
+  ["FAIRY_HIT"]: onTarget({ ability: "FAIRY_SPLASH" }),
   ["FAIRY_TUNNEL"]: projectile({
     ability: Ability.PSYCHO_CUT,
     distance: 8,
@@ -321,10 +324,7 @@ export const AbilitiesAnimations: {
     oriented: true,
     rotation: +Math.PI / 2
   }),
-  ["BUG_HIT"]: onTarget({
-    ability: "BUG/hit",
-    textureKey: "attacks"
-  }),
+  ["BUG_HIT"]: onTarget({}),
   ["POWER_LENS"]: onCasterScale2,
   ["STAR_DUST"]: onCasterScale2,
   ["HEAL_ORDER"]: onCasterScale2,
@@ -332,6 +332,7 @@ export const AbilitiesAnimations: {
   ["DEFEND_ORDER"]: onCasterScale2,
   ["FOSSIL_RESURRECT"]: onCasterScale2,
   ["LANDS_WRATH/hit"]: onCasterScale2,
+  [Ability.BUG_BITE]: bugBiteAnimation,
   [Ability.BUG_BUZZ]: bugBuzzAnimation,
   [Ability.VENOSHOCK]: onTarget({ scale: 2, origin: [0.5, 1] }),
   [Ability.LEECH_LIFE]: leechLifeAnimation,
@@ -586,6 +587,8 @@ export const AbilitiesAnimations: {
   }),
   [Ability.DRACO_METEOR]: onTarget({ origin: [0.5, 0.9] }),
   [Ability.WISH]: wishAnimation,
+  [Ability.WICKED_BLOW]: wickedBlowAnimation,
+  [Ability.SURGING_STRIKES]: surgingStrikesAnimation,
   [Ability.GRAVITY]: onCaster({
     ability: Ability.MEDITATE,
     scale: 3,
@@ -634,6 +637,7 @@ export const AbilitiesAnimations: {
   }),
   [Ability.CRUNCH]: onTarget({ ability: Ability.BITE, scale: 3 }),
   [Ability.PUMMELING_PAYBACK]: pummelingPaybackAnimation,
+  [Ability.PURSUIT]: pursuitAnimation,
   [Ability.CAVERNOUS_CHOMP]: onTarget({
     ability: Ability.BITE,
     scale: 2,
@@ -683,7 +687,7 @@ export const AbilitiesAnimations: {
   [Ability.BEHEMOTH_BLADE]: behemothBladeAnimation,
   [Ability.MUDDY_WATER]: onTarget({ origin: [0.5, 1] }),
   [Ability.FAIRY_LOCK]: fairyLockAnimation,
-  [Ability.STEAM_ERUPTION]: onTargetScale2,
+  [Ability.STEAM_ERUPTION]: steamEruptionAnimation,
   [Ability.SEARING_SHOT]: searingShotAnimation,
   [Ability.VOLT_SURGE]: onCaster({
     ability: Ability.PARABOLIC_CHARGE,
@@ -821,14 +825,11 @@ export const AbilitiesAnimations: {
   [Ability.SING]: poppingIcon({ ability: Ability.RELIC_SONG, maxScale: 2 }),
   [Ability.DISARMING_VOICE]: onCaster({ ability: Ability.RELIC_SONG }),
   [Ability.LOVELY_KISS]: poppingIcon({
-    textureKey: "attacks",
-    ability: AttackSprite.FAIRY_MELEE,
     maxScale: 2,
     startPositionOffset: [0, -50]
   }),
   [Ability.CHARM]: poppingIcon({
-    textureKey: "attacks",
-    ability: AttackSprite.FAIRY_MELEE,
+    ability: Ability.LOVELY_KISS,
     maxScale: 3,
     startPositionOffset: [0, -50]
   }),
@@ -1192,6 +1193,7 @@ export const AbilitiesAnimations: {
     depth: DEPTH.ABILITY_BELOW_POKEMON
   }),
   [Ability.FUSION_BOLT]: fusionBoltAnimation,
+  [Ability.FURY_SWIPES]: furySwipesAnimation,
   [Ability.SOLAR_BEAM]: projectile({
     oriented: true,
     rotation: Math.PI / 2,
@@ -1915,15 +1917,7 @@ export const AbilitiesAnimations: {
     oriented: true
   }),
   [Ability.RAZOR_LEAF]: razorLeafAnimation,
-  [Ability.PSYCHO_CUT]: range(1, 3).map((i) =>
-    projectile({
-      distance: 8,
-      duration: 1000,
-      oriented: true,
-      rotation: +Math.PI / 2,
-      tweenProps: { delay: i * 100 }
-    })
-  ),
+  [Ability.PSYCHO_CUT]: psychoCutAnimation,
   [Ability.MIST_BALL]: mistBallAnimation,
   ["MIST_BALL_HIT"]: mistBallHitAnimation,
   [Ability.LUSTER_PURGE]: lusterPurgeAnimation,
@@ -3072,9 +3066,8 @@ export const AbilitiesAnimations: {
       tweenProps: { angle: 480 },
       duration: 500,
       hitAnim: onTarget({
-        ability: "WILD/hit",
+        ability: "FOOD_FIGHT_HIT",
         scale: 3,
-        textureKey: "attacks",
         tint: 0xffff80
       })
     })({ ...args, ability: "" })

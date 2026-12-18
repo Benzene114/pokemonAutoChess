@@ -46,7 +46,7 @@ import { SpecialGameRule } from "../types/enum/SpecialGameRule"
 import { Synergy } from "../types/enum/Synergy"
 import { Weather } from "../types/enum/Weather"
 import { count, isIn } from "../utils/array"
-import { distanceC, distanceM } from "../utils/distance"
+import { distanceC } from "../utils/distance"
 import { isPlainFunction } from "../utils/function"
 import { clamp, max, min, roundToNDigits } from "../utils/number"
 import { chance, pickNRandomIn } from "../utils/random"
@@ -345,6 +345,7 @@ export class PokemonEntity extends Schema implements IPokemonEntity {
     effect?: EffectEnum
     shouldTargetGainMana: boolean
     isRetaliation?: boolean
+    isAutoAttack?: boolean
   }) {
     return this.state.handleDamage({ target: this, ...params })
   }
@@ -355,7 +356,8 @@ export class PokemonEntity extends Schema implements IPokemonEntity {
     attackType: AttackType,
     attacker: PokemonEntity | null,
     crit: boolean,
-    apBoost = true
+    apBoost = true,
+    isAutoAttack = false
   ): { death: boolean; takenDamage: number } {
     if (
       this.status.protect ||
@@ -441,7 +443,8 @@ export class PokemonEntity extends Schema implements IPokemonEntity {
         board,
         attackType,
         attacker,
-        shouldTargetGainMana: true
+        shouldTargetGainMana: true,
+        isAutoAttack
       })
 
       if (

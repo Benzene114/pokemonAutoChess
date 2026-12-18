@@ -3,6 +3,8 @@
 # Changes to Pokemon & Abilities
 
 - Minior no longer gets +5 SPEED on each attack. Shields Down now reduce DEF by 10 and raise SPEED by 30, while Shields Up does the opposite.
+- Buff Nidorino: DEF/SPE_DEF: 4/4 → 5/5
+- Buff Horn Attack (Nidoran Male): 300/400/500/1000 → 500/500/500/1000% of ATK
 
 # Animations
 
@@ -27,6 +29,13 @@
 - New visual animation for Fell Stinger (Poipole line): the stinger is fired from the tail and grows with the caster's base ATK, showing the stacks gained from its passive; on a KO, the target's energy flows back into the caster
 - New visual animation for Ice Ball (Spheal line, Alolan Sandshrew line)
 - New visual animation for Dragon Claw (Bagon line): the slash now plays on the lowest HP adjacent enemy actually hit, instead of the attack target
+- New visual animation for Psycho Cut (Gallade, Mega Gallade): the three psychic blades now cut every enemy actually hit along the line
+- New visual animation for Steam Eruption (Volcanion), with a burn flash on every enemy hit
+- New visual animation for Wicked Blow (Urshifu Single Strike)
+- New visual animation for Surging Strikes (Urshifu Rapid Strike)
+- New visual animation for Bug Bite (Combee), showing the stolen berry being eaten
+- New visual animation for Fury Swipes (Teddiursa line): one claw swipe per hit
+- New visual animation for Pursuit (Larvitar line), which previously showed no effect, also when it chases a target that jumped away
 
 
 # Changes to Synergies
@@ -36,9 +45,25 @@
 # Gameplay
 
 - Ability animations of Pokemon now speed up with attack speed so they never last longer than one attack
+- New ranged auto attack visuals for every synergy
+- New hit visuals for every synergy
+- Melee hits now show an impact matching the Pokemon's type
+- Auto attack projectiles and hits now grow with the attacker's ATK: one size bigger at twice its base ATK, then one more at each doubling (4x, 8x...), so you can see how far a Pokemon's ATK was raised
+- Ranged auto attack projectiles now follow their target if it moves and land on its body instead of the center of its cell
+- A dodged or blocked ranged auto attack no longer shows an impact
+- Auto attack animations now play once per attack, at their natural speed or faster with high attack speed, but never slower: slow Pokemon go back to their idle pose between two attacks instead of playing a slowed-down attack in a loop
+- Auto attack timing now follows each Pokemon's animation: the hit lands when the attack connects (end of the dash for melee Pokemon, launch for ranged ones) instead of being capped at half of the attack. Slow Pokemon now hit much sooner after starting their attack, while some fast Pokemon with a long wind-up hit slightly later
 
 # UI
 
+- Toned down the brightness or saturation of 29 maps that were too bright (snowy and sandy maps like Mt. Freeze, Frosty Forest, Desert Region) or too saturated (Stormy Sea, Sky Peak, Hidden Land, Treeshroud Forest...), so Pokemon stand out better on the board
+- Added an option to play with the original background colors of the maps
+
 # Bugfix
+
+- Fixed auto attack hits sometimes drawn twice or on the wrong Pokemon when several Pokemon of the same species attack the same target
+- Fixed a Pokemon changing form during a fight sometimes keeping the auto attack visual of its previous form
+- Fixed the attack animation of a paralyzed Pokemon not matching its reduced attack speed
+- Prevent Zygarde with Z-Ring to lose Z-Move when transforming into 100% form
 
 # Misc
